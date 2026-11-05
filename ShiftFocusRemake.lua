@@ -106,8 +106,10 @@ local function GetFocusMacro()
     local markmacro = ""
     -- 团队标记仅在5人本(含追随者模式)生效,避免野外/团本误标
     if IsInPartyDungeon() and ShiftFocusRemakeDB.enableMarking and ShiftFocusRemakeDB.selectedMarker and ShiftFocusRemakeDB.selectedMarker > 0 then
+        -- 12.x 起 /tm 的参数按 token 解析:条件块、可选 "~"(12.0.7+ 不覆盖已有标记)
+        -- 与标记号之间都要用空格分隔;旧写法 /tm [@mouseover]1 在部分客户端会被整行忽略
         local prevent = ShiftFocusRemakeDB.preventOverwrite and "~" or ""
-        markmacro = "\n/tm [@mouseover]" .. prevent .. ShiftFocusRemakeDB.selectedMarker
+        markmacro = "\n/tm [@mouseover] " .. prevent .. ShiftFocusRemakeDB.selectedMarker
     end
 
     -- 清除焦点恒定生效:鼠标下无单位时先清焦
