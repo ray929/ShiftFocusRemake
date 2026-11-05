@@ -90,10 +90,11 @@ local function IsInPartyDungeon()
     return instanceType == "party"
 end
 
--- 是否处于队伍中(小队或团队)。团队标记只对队友可见,野外单人打标没有意义
-local function IsInGroupNow()
-    local n = GetNumGroupMembers and GetNumGroupMembers()
-    return (n or 0) > 0
+-- 团队本(raid)内不打标记,避免覆盖团长/坦克的优先级标记;
+-- 5 人本、野外小队、野外单人都照常打
+local function IsRaidGroup()
+    local isRaid = IsInRaid and IsInRaid()
+    return isRaid == true
 end
 
 -- 大秘境(挑战模式)只在正式服存在。Forever 没有大秘境,
@@ -110,9 +111,8 @@ end
 
 local function GetFocusMacro()
     local markmacro = ""
-    -- 5 人本(含单人刷本)与任意队伍(野外小队/团队)中标记;
-    -- 野外单人只设焦点,不打标记。团队本内仍建议开"防止覆盖"
-    if (IsInPartyDungeon() or IsInGroupNow()) and ShiftFocusRemakeDB.enableMarking and ShiftFocusRemakeDB.selectedMarker and ShiftFocusRemakeDB.selectedMarker > 0 then
+    -- 只有团队副本里不打标记,其余场景(5 人本、野外小队、野外单人)都打
+    if not IsRaidGroup() and ShiftFocusRemakeDB.enableMarking and ShiftFocusRemakeDB.selectedMarker and ShiftFocusRemakeDB.selectedMarker > 0 then
         -- 12.x 起 /tm 的参数按 token 解析:条件块、可选 "~"(12.0.7+ 不覆盖已有标记)
         -- 与标记号之间都要用空格分隔;旧写法 /tm [@mouseover]1 在部分客户端会被整行忽略
         local prevent = ShiftFocusRemakeDB.preventOverwrite and "~" or ""

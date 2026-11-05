@@ -10,7 +10,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 - Hover over any unit frame or nameplate and press your hotkey to set focus — no targeting needed
 - Works with Blizzard default frames and nameplates, plus popular unit frame addons: UUF, DandersFrames, Enhance Qol, EllesmereUI
-- Optionally apply a raid marker while focusing — active in any group (party or raid) and in 5-player dungeons, while solo outdoor play only sets focus; includes a "don't overwrite existing markers" mode (`/tm ~`)
+- Optionally apply a raid marker while focusing — active everywhere except raid groups (5-player dungeons, outdoor parties, even solo); includes a "don't overwrite existing markers" mode (`/tm ~`)
 - When entering a 5-player dungeon with marking enabled, automatically announce "I'll focus {marker} and interrupt" in party chat (enabled by default, dungeons only); also announces immediately when enabling marking or changing the marker in settings
 - Plays a voice alert when your focus starts casting (locale-aware audio, on by default)
 - Clear your focus when pressing the hotkey with no unit under the cursor (always on, no setup needed)
@@ -39,7 +39,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 - 鼠标指向任意单位框体或姓名版，按组合键即可设置焦点，无需选中目标
 - 支持暴雪原生框体、姓名版，以及 UUF、DandersFrames、Enhance Qol、EllesmereUI 等主流单位框体插件
-- 设置焦点的同时自动施加团队标记（可选）：任意队伍（小队/团队）与 5 人副本内生效，野外单人只设焦点不打标记；支持"不覆盖已有标记"模式（`/tm ~`）
+- 设置焦点的同时自动施加团队标记（可选）：除团队副本外都生效（5 人副本、野外小队、野外单人）；支持"不覆盖已有标记"模式（`/tm ~`）
 - 进入5人副本后，若已启用标记，自动在小队通告："我焦点{符号}并打断"（默认启用，仅5人本生效）；在设置中启用标记或切换标记时也会立即通告
 - 焦点开始读条时播放语音提醒（按客户端语言选择音频，默认开启）
 - 鼠标指向空白处按下组合键时清除焦点（恒定生效，无需设置）
@@ -68,7 +68,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 - 滑鼠指向任意單位框架或名條，按組合鍵即可設定焦點，無需選中目標
 - 支援暴雪原生框架、名條，以及 UUF、DandersFrames、Enhance Qol、EllesmereUI 等主流單位框架插件
-- 設定焦點的同時自動施加團隊標記（可選）：任意隊伍（小隊/團隊）與 5 人地城內生效，野外單人只設焦點不打標記；支援「不覆蓋已有標記」模式（`/tm ~`）
+- 設定焦點的同時自動施加團隊標記（可選）：除團隊副本外都生效（5 人地城、野外小隊、野外單人）；支援「不覆蓋已有標記」模式（`/tm ~`）
 - 進入5人地城後，若已啟用標記，自動在隊伍通告：「我焦點{符號}並中斷」（預設啟用，僅5人地城生效）；在設定中啟用標記或切換標記時也會立即通告
 - 焦點開始施法時播放語音提醒（依用戶端語言選擇音訊，預設開啟）
 - 滑鼠指向空白處按下組合鍵時清除焦點（恆定生效，無需設定）
