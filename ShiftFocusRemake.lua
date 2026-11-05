@@ -83,9 +83,23 @@ local markerChatTokens = {
 -------------------------------------------------------------------------------
 --  宏命令生成
 -------------------------------------------------------------------------------
+-- 5 人本:正式服与 Forever(1.60.x)的地下城都是 "party";
+-- Forever 另有 10/20/40 人团本,类型为 "raid",这里一并排除
 local function IsInPartyDungeon()
     local _, instanceType = IsInInstance()
     return instanceType == "party"
+end
+
+-- 大秘境(挑战模式)只在正式服存在。Forever 没有大秘境,
+-- C_ChallengeMode 可能整体缺失,也可能缺 IsChallengeModeActive;
+-- 一律按"未激活"处理,不依赖该命名空间存在
+local function IsChallengeModeRunning()
+    local cm = _G.C_ChallengeMode
+    if type(cm) ~= "table" or type(cm.IsChallengeModeActive) ~= "function" then
+        return false
+    end
+    local ok, active = pcall(cm.IsChallengeModeActive)
+    return ok and active == true
 end
 
 local function GetFocusMacro()
@@ -239,8 +253,9 @@ local function DoAnnounce()
         return
     end
     -- 大米计时激活期间(含中途加入/reload),插件发送聊天被整体限制,
-    -- 与个人战斗/encounter 状态无关,此时直接跳过,不重试
-    if C_ChallengeMode and C_ChallengeMode.IsChallengeModeActive() then
+    -- 与个人战斗/encounter 状态无关,此时直接跳过,不重试。
+    -- Forever 没有大秘境,该判断恒为 false,不影响其地下城内正常通告
+    if IsChallengeModeRunning() then
         announceRetries = 0
         return
     end

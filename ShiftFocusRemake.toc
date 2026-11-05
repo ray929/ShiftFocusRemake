@@ -1,4 +1,4 @@
-## Interface: 120105
+## Interface: 120105, 16001
 ## Title: ShiftFocusRemake
 ## Title-zhCN: 点击设置焦点
 ## Title-zhTW: 點擊設定焦點

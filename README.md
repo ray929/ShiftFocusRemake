@@ -18,6 +18,8 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 > **Note: This addon does not register focus actions on party/raid frames**, because the built-in Click-Cast system since 12.x conflicts with custom mouse bindings on party/raid frames. Use Blizzard's default click-cast or your unit frame addon's own feature to set focus on party/raid frames.
 
+> **WoW: Forever support**: the TOC declares both `120105` (retail 12.1.5) and `16001` (Forever 1.60.1), so one build loads in both clients. Forever uses the mainline UI API but has no Mythic+, so the challenge-mode guard there evaluates to "no key running"; dungeon detection still relies on `IsInInstance()` returning `party`, which covers Forever's five-player dungeons.
+
 ## In-Game Usage
 
 - Default: **Shift + Left Click** on any unit frame or nameplate
@@ -45,6 +47,8 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 > **注意：本插件不会在小队/团队框架上注册焦点动作**，因为 12.x 起暴雪自带的"点击施法"系统会与小队/团队框架上的自定义鼠标绑定冲突。若需要在队友框架上快速设置焦点，请使用暴雪默认点击施法或相关单位框体插件的自带功能。
 
+> **支持《魔兽世界：无限》（Forever）**：TOC 同时声明 `120105`（正式服 12.1.5）与 `16001`（Forever 1.60.1），同一份文件在两个客户端都能加载。Forever 沿用正式服的 UI API，但没有大秘境，插件里的挑战模式判断在那里恒为"未在计时"，不影响地下城内的标记与通告；副本判定仍用 `IsInInstance()` 返回的 `party` 类型，覆盖 Forever 的 5 人地下城。
+
 ### 游戏内使用
 
 - 默认操作：**Shift + 左键** 点击任意单位框体或姓名版
@@ -71,6 +75,8 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 - 組合鍵完全可自訂：修飾鍵（Shift / Alt / Ctrl）× 滑鼠按鍵（左 / 右 / 中 / 側4 / 側5）
 
 > **注意：本插件不會在隊伍/團隊框架上註冊焦點動作**，因為 12.x 起暴雪自帶的「點擊施法」系統會與隊伍/團隊框架上的自訂滑鼠綁定衝突。若需要在隊友框架上快速設定焦點，請使用暴雪預設點擊施法或相關單位框架插件的自帶功能。
+
+> **支援《魔獸世界：永恆》（Forever）**：TOC 同時宣告 `120105`（正式服 12.1.5）與 `16001`（Forever 1.60.1），同一份檔案在兩個用戶端皆可載入。Forever 沿用正式服的 UI API，但沒有大秘境，插件中的挑戰模式判斷在該環境恆為「未在計時」，不影響地城內的標記與通告；副本判定仍用 `IsInInstance()` 回傳的 `party` 類型，涵蓋 Forever 的 5 人地城。
 
 ### 遊戲內使用
 
