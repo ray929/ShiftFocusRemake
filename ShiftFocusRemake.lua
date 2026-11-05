@@ -90,6 +90,12 @@ local function IsInPartyDungeon()
     return instanceType == "party"
 end
 
+-- 是否处于队伍中(小队或团队)。团队标记只对队友可见,野外单人打标没有意义
+local function IsInGroupNow()
+    local n = GetNumGroupMembers and GetNumGroupMembers()
+    return (n or 0) > 0
+end
+
 -- 大秘境(挑战模式)只在正式服存在。Forever 没有大秘境,
 -- C_ChallengeMode 可能整体缺失,也可能缺 IsChallengeModeActive;
 -- 一律按"未激活"处理,不依赖该命名空间存在
@@ -104,8 +110,9 @@ end
 
 local function GetFocusMacro()
     local markmacro = ""
-    -- 团队标记仅在5人本(含追随者模式)生效,避免野外/团本误标
-    if IsInPartyDungeon() and ShiftFocusRemakeDB.enableMarking and ShiftFocusRemakeDB.selectedMarker and ShiftFocusRemakeDB.selectedMarker > 0 then
+    -- 5 人本(含单人刷本)与任意队伍(野外小队/团队)中标记;
+    -- 野外单人只设焦点,不打标记。团队本内仍建议开"防止覆盖"
+    if (IsInPartyDungeon() or IsInGroupNow()) and ShiftFocusRemakeDB.enableMarking and ShiftFocusRemakeDB.selectedMarker and ShiftFocusRemakeDB.selectedMarker > 0 then
         -- 12.x 起 /tm 的参数按 token 解析:条件块、可选 "~"(12.0.7+ 不覆盖已有标记)
         -- 与标记号之间都要用空格分隔;旧写法 /tm [@mouseover]1 在部分客户端会被整行忽略
         local prevent = ShiftFocusRemakeDB.preventOverwrite and "~" or ""
