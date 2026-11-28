@@ -20,7 +20,6 @@ local function InitializeDB()
         end
     end
     if not ShiftFocusRemakeDB then ShiftFocusRemakeDB = {} end
-    ShiftFocusRemakeDB.allowClearFocus = nil      -- 旧选项已移除:清焦点恒定生效
     ShiftFocusRemakeDB.announcedInstanceID = nil  -- 旧去重字段已移除:改为内存级去重
     local defaults = {
         modifier          = "shift",
@@ -30,6 +29,7 @@ local function InitializeDB()
         preventOverwrite  = false,
         partyAnnounce     = true,
         castAlert         = true,       -- 焦点读条语音通知,默认开启
+        allowClearFocus   = true,       -- 鼠标指向空白处按组合键清除焦点,默认开启
     }
     for k, v in pairs(defaults) do
         if ShiftFocusRemakeDB[k] == nil then
@@ -119,8 +119,12 @@ local function GetFocusMacro()
         markmacro = "\n/tm [@mouseover] " .. prevent .. ShiftFocusRemakeDB.selectedMarker
     end
 
-    -- 清除焦点恒定生效:鼠标下无单位时先清焦
-    return "/clearfocus [@mouseover,noexists]\n/focus [@mouseover,exists]" .. markmacro
+    -- 鼠标下无单位时先清焦;该行为可通过选项关闭
+    local clearFocus = ""
+    if ShiftFocusRemakeDB.allowClearFocus then
+        clearFocus = "/clearfocus [@mouseover,noexists]\n"
+    end
+    return clearFocus .. "/focus [@mouseover,exists]" .. markmacro
 end
 
 -------------------------------------------------------------------------------
@@ -404,6 +408,14 @@ castAlertCheck:SetScript("OnClick", function(self)
     ShiftFocusRemakeDB.castAlert = self:GetChecked()
 end)
 
+local clearFocusCheck = CreateFrame("CheckButton", "ShiftFocusRemakeClearFocusCheckbox", panel, "InterfaceOptionsCheckButtonTemplate")
+clearFocusCheck:SetPoint("TOPLEFT", castAlertCheck, "BOTTOMLEFT", 0, -10)
+clearFocusCheck.Text:SetText(L["CLEAR_FOCUS_DESC"])
+clearFocusCheck:SetScript("OnClick", function(self)
+    ShiftFocusRemakeDB.allowClearFocus = self:GetChecked()
+    InitAll()
+end)
+
 local markerDropdown = CreateFrame("Frame", "ShiftFocusRemakeMarkerDropdown", panel, "UIDropDownMenuTemplate")
 markerDropdown:SetPoint("LEFT", markCheck.Text, "RIGHT", -5, -2)
 UIDropDownMenu_SetWidth(markerDropdown, 100)
@@ -423,7 +435,7 @@ UIDropDownMenu_Initialize(markerDropdown, function()
 end)
 
 local modLabel = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-modLabel:SetPoint("TOPLEFT", castAlertCheck, "BOTTOMLEFT", 5, -25)
+modLabel:SetPoint("TOPLEFT", clearFocusCheck, "BOTTOMLEFT", 5, -25)
 modLabel:SetText(L["MODIFIER_KEY"])
 
 local btnLabel = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
@@ -474,6 +486,7 @@ panel:SetScript("OnShow", function()
     markCheck:SetChecked(ShiftFocusRemakeDB.enableMarking)
     preventOverwriteCheck:SetChecked(ShiftFocusRemakeDB.preventOverwrite)
     castAlertCheck:SetChecked(ShiftFocusRemakeDB.castAlert)
+    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.allowClearFocus)
     UIDropDownMenu_SetText(modDropdown, ShiftFocusRemakeDB.modifier)
 
     local curIdx = ShiftFocusRemakeDB.selectedMarker or 1
