@@ -29,7 +29,7 @@ local function InitializeDB()
         preventOverwrite  = false,
         partyAnnounce     = true,
         castAlert         = true,       -- 焦点读条语音通知,默认开启
-        clearFocusOnEmpty  = true,       -- 鼠标指向空白处按组合键清除焦点,默认开启
+        clearFocusOnNoTarget  = true,       -- 鼠标指向空白处按组合键清除焦点,默认开启
     }
     for k, v in pairs(defaults) do
         if ShiftFocusRemakeDB[k] == nil then
@@ -121,7 +121,7 @@ local function GetFocusMacro()
 
     -- 鼠标下无单位时先清焦;该行为可通过选项关闭
     local clearFocus = ""
-    if ShiftFocusRemakeDB.clearFocusOnEmpty ~= false then
+    if ShiftFocusRemakeDB.clearFocusOnNoTarget ~= false then
         clearFocus = "/clearfocus [@mouseover,noexists]\n"
     end
     return clearFocus .. "/focus [@mouseover,exists]" .. markmacro
@@ -412,7 +412,7 @@ local clearFocusCheck = CreateFrame("CheckButton", "ShiftFocusRemakeClearFocusCh
 clearFocusCheck:SetPoint("TOPLEFT", castAlertCheck, "BOTTOMLEFT", 0, -10)
 clearFocusCheck.Text:SetText(L["CLEAR_FOCUS_DESC"])
 clearFocusCheck:SetScript("OnClick", function(self)
-    ShiftFocusRemakeDB.clearFocusOnEmpty = self:GetChecked()
+    ShiftFocusRemakeDB.clearFocusOnNoTarget = self:GetChecked()
     InitAll()
 end)
 
@@ -486,7 +486,7 @@ panel:SetScript("OnShow", function()
     markCheck:SetChecked(ShiftFocusRemakeDB.enableMarking)
     preventOverwriteCheck:SetChecked(ShiftFocusRemakeDB.preventOverwrite)
     castAlertCheck:SetChecked(ShiftFocusRemakeDB.castAlert)
-    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.clearFocusOnEmpty ~= false)
+    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.clearFocusOnNoTarget ~= false)
     UIDropDownMenu_SetText(modDropdown, ShiftFocusRemakeDB.modifier)
 
     local curIdx = ShiftFocusRemakeDB.selectedMarker or 1
