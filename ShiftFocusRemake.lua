@@ -29,21 +29,13 @@ local function InitializeDB()
         preventOverwrite  = false,
         partyAnnounce     = true,
         castAlert         = true,       -- 焦点读条语音通知,默认开启
-        allowClearFocus   = true,       -- 鼠标指向空白处按组合键清除焦点,默认开启
+        clearFocusOnEmpty  = true,       -- 鼠标指向空白处按组合键清除焦点,默认开启
     }
     for k, v in pairs(defaults) do
         if ShiftFocusRemakeDB[k] == nil then
             ShiftFocusRemakeDB[k] = v
         end
     end
-    -- 一次性迁移:早期版本里 allowClearFocus 默认 false 且带复选框,
-    -- 老存档可能残留 false,统一纠正为默认启用;
-    -- clearFocusReset 落档后不再强制,用户手动关闭的选择会被保留
-    if not ShiftFocusRemakeDB.clearFocusReset then
-        ShiftFocusRemakeDB.clearFocusReset = true
-        ShiftFocusRemakeDB.allowClearFocus = true
-    end
-
     -- 一次性迁移:早期版本可能已把 castAlert=false 残留进存档,
     -- 统一纠正为默认启用;castAlertReset 落档后不再强制,用户手动关闭的选择会被保留
     if not ShiftFocusRemakeDB.castAlertReset then
@@ -129,7 +121,7 @@ local function GetFocusMacro()
 
     -- 鼠标下无单位时先清焦;该行为可通过选项关闭
     local clearFocus = ""
-    if ShiftFocusRemakeDB.allowClearFocus then
+    if ShiftFocusRemakeDB.clearFocusOnEmpty then
         clearFocus = "/clearfocus [@mouseover,noexists]\n"
     end
     return clearFocus .. "/focus [@mouseover,exists]" .. markmacro
@@ -420,7 +412,7 @@ local clearFocusCheck = CreateFrame("CheckButton", "ShiftFocusRemakeClearFocusCh
 clearFocusCheck:SetPoint("TOPLEFT", castAlertCheck, "BOTTOMLEFT", 0, -10)
 clearFocusCheck.Text:SetText(L["CLEAR_FOCUS_DESC"])
 clearFocusCheck:SetScript("OnClick", function(self)
-    ShiftFocusRemakeDB.allowClearFocus = self:GetChecked()
+    ShiftFocusRemakeDB.clearFocusOnEmpty = self:GetChecked()
     InitAll()
 end)
 
@@ -494,7 +486,7 @@ panel:SetScript("OnShow", function()
     markCheck:SetChecked(ShiftFocusRemakeDB.enableMarking)
     preventOverwriteCheck:SetChecked(ShiftFocusRemakeDB.preventOverwrite)
     castAlertCheck:SetChecked(ShiftFocusRemakeDB.castAlert)
-    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.allowClearFocus)
+    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.clearFocusOnEmpty)
     UIDropDownMenu_SetText(modDropdown, ShiftFocusRemakeDB.modifier)
 
     local curIdx = ShiftFocusRemakeDB.selectedMarker or 1
