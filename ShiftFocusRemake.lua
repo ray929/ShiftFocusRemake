@@ -36,6 +36,14 @@ local function InitializeDB()
             ShiftFocusRemakeDB[k] = v
         end
     end
+    -- 一次性迁移:早期版本里 allowClearFocus 默认 false 且带复选框,
+    -- 老存档可能残留 false,统一纠正为默认启用;
+    -- clearFocusReset 落档后不再强制,用户手动关闭的选择会被保留
+    if not ShiftFocusRemakeDB.clearFocusReset then
+        ShiftFocusRemakeDB.clearFocusReset = true
+        ShiftFocusRemakeDB.allowClearFocus = true
+    end
+
     -- 一次性迁移:早期版本可能已把 castAlert=false 残留进存档,
     -- 统一纠正为默认启用;castAlertReset 落档后不再强制,用户手动关闭的选择会被保留
     if not ShiftFocusRemakeDB.castAlertReset then
