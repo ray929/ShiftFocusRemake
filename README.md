@@ -2,7 +2,7 @@
 
 Set your focus on mouseover units with **Shift + Left Click**, optionally applying a raid marker at the same time.
 
-> This addon is forked from [ShiftFocus](https://www.curseforge.com/wow/addons/shiftfocus/) (by 誓小言). This Remake exists to update it for current game versions, fix bugs, and add new features.
+> This addon is forked from [ShiftFocus](https://www.curseforge.com/wow/addons/shiftfocus/) (by 誓小言). This Remake exists to fix bugs and add new features.
 
 > **Disclaimer**: This addon is built solely for the author's personal use; features and updates follow the author's own needs. Anyone may use it, but it comes with no warranty or support — use at your own risk.
 
@@ -16,9 +16,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 - Clear your focus when pressing the hotkey with no unit under the cursor (on by default, can be turned off in settings)
 - Fully customizable hotkey: modifier (Shift / Alt / Ctrl) × mouse button (left / right / middle / button 4 / button 5)
 
-> **Note: This addon does not register focus actions on party/raid frames**, because the built-in Click-Cast system since 12.x conflicts with custom mouse bindings on party/raid frames. Use Blizzard's default click-cast or your unit frame addon's own feature to set focus on party/raid frames.
-
-> **WoW: Forever support**: the TOC declares both `120105` (retail 12.1.5) and `16001` (Forever 1.60.1), so one build loads in both clients. Forever uses the mainline UI API but has no Mythic+, so the challenge-mode guard there evaluates to "no key running"; dungeon detection still relies on `IsInInstance()` returning `party`, which covers Forever's five-player dungeons.
+> **Note: This addon does not register focus actions on party/raid frames**, because Blizzard's built-in Click-Cast system conflicts with custom mouse bindings on party/raid frames. Use Blizzard's default click-cast or your unit frame addon's own feature to set focus on party/raid frames.
 
 ## In-Game Usage
 
@@ -31,7 +29,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 鼠标指向的单位，按 **Shift + 左键** 即可设为焦点，并可选同时打上团队标记。
 
-> 本插件 Fork 自 [ShiftFocus](https://www.curseforge.com/wow/addons/shiftfocus/)（作者：誓小言），因原插件需要适配新版本、修复 Bug 及新增功能而制作此 Remake 版本。
+> 本插件 Fork 自 [ShiftFocus](https://www.curseforge.com/wow/addons/shiftfocus/)（作者：誓小言），因原插件需要修复 Bug 及新增功能而制作此 Remake 版本。
 
 > **声明**：本插件仅用于满足作者个人自用需求，功能与更新节奏以自身需求为准。他人可自行取用，但不提供任何保证或支持，使用风险与责任自负。
 
@@ -45,9 +43,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 - 鼠标指向空白处按下组合键时清除焦点（默认开启，可在设置中关闭）
 - 组合键完全可自定义：修饰键（Shift / Alt / Ctrl）× 鼠标按键（左 / 右 / 中 / 侧4 / 侧5）
 
-> **注意：本插件不会在小队/团队框架上注册焦点动作**，因为 12.x 起暴雪自带的"点击施法"系统会与小队/团队框架上的自定义鼠标绑定冲突。若需要在队友框架上快速设置焦点，请使用暴雪默认点击施法或相关单位框体插件的自带功能。
-
-> **支持《魔兽世界：无限》（Forever）**：TOC 同时声明 `120105`（正式服 12.1.5）与 `16001`（Forever 1.60.1），同一份文件在两个客户端都能加载。Forever 沿用正式服的 UI API，但没有大秘境，插件里的挑战模式判断在那里恒为"未在计时"，不影响地下城内的标记与通告；副本判定仍用 `IsInInstance()` 返回的 `party` 类型，覆盖 Forever 的 5 人地下城。
+> **注意：本插件不会在小队/团队框架上注册焦点动作**，因为暴雪自带的"点击施法"系统会与小队/团队框架上的自定义鼠标绑定冲突。若需要在队友框架上快速设置焦点，请使用暴雪默认点击施法或相关单位框体插件的自带功能。
 
 ### 游戏内使用
 
@@ -56,11 +52,11 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 
 ---
 
-## 繁體中文
+## 正體中文
 
 滑鼠指向的單位，按 **Shift + 左鍵** 即可設為焦點，並可選擇同時打上團隊標記。
 
-> 本插件 Fork 自 [ShiftFocus](https://www.curseforge.com/wow/addons/shiftfocus/)（作者：誓小言），因原插件需要適配新版本、修復 Bug 及新增功能而製作此 Remake 版本。
+> 本插件 Fork 自 [ShiftFocus](https://www.curseforge.com/wow/addons/shiftfocus/)（作者：誓小言），因原插件需要修復 Bug 及新增功能而製作此 Remake 版本。
 
 > **聲明**：本插件僅用於滿足作者個人自用需求，功能與更新節奏以自身需求為準。他人可自行取用，但不提供任何保證或支援，使用風險與責任自負。
 
@@ -74,9 +70,7 @@ Set your focus on mouseover units with **Shift + Left Click**, optionally applyi
 - 滑鼠指向空白處按下組合鍵時清除焦點（預設開啟，可在設定中關閉）
 - 組合鍵完全可自訂：修飾鍵（Shift / Alt / Ctrl）× 滑鼠按鍵（左 / 右 / 中 / 側4 / 側5）
 
-> **注意：本插件不會在隊伍/團隊框架上註冊焦點動作**，因為 12.x 起暴雪自帶的「點擊施法」系統會與隊伍/團隊框架上的自訂滑鼠綁定衝突。若需要在隊友框架上快速設定焦點，請使用暴雪預設點擊施法或相關單位框架插件的自帶功能。
-
-> **支援《魔獸世界：永恆》（Forever）**：TOC 同時宣告 `120105`（正式服 12.1.5）與 `16001`（Forever 1.60.1），同一份檔案在兩個用戶端皆可載入。Forever 沿用正式服的 UI API，但沒有大秘境，插件中的挑戰模式判斷在該環境恆為「未在計時」，不影響地城內的標記與通告；副本判定仍用 `IsInInstance()` 回傳的 `party` 類型，涵蓋 Forever 的 5 人地城。
+> **注意：本插件不會在隊伍/團隊框架上註冊焦點動作**，因為暴雪自帶的「點擊施法」系統會與隊伍/團隊框架上的自訂滑鼠綁定衝突。若需要在隊友框架上快速設定焦點，請使用暴雪預設點擊施法或相關單位框架插件的自帶功能。
 
 ### 遊戲內使用
 
