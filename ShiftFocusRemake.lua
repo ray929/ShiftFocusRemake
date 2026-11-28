@@ -121,7 +121,7 @@ local function GetFocusMacro()
 
     -- 鼠标下无单位时先清焦;该行为可通过选项关闭
     local clearFocus = ""
-    if ShiftFocusRemakeDB.clearFocusOnEmpty then
+    if ShiftFocusRemakeDB.clearFocusOnEmpty ~= false then
         clearFocus = "/clearfocus [@mouseover,noexists]\n"
     end
     return clearFocus .. "/focus [@mouseover,exists]" .. markmacro
@@ -486,7 +486,7 @@ panel:SetScript("OnShow", function()
     markCheck:SetChecked(ShiftFocusRemakeDB.enableMarking)
     preventOverwriteCheck:SetChecked(ShiftFocusRemakeDB.preventOverwrite)
     castAlertCheck:SetChecked(ShiftFocusRemakeDB.castAlert)
-    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.clearFocusOnEmpty)
+    clearFocusCheck:SetChecked(ShiftFocusRemakeDB.clearFocusOnEmpty ~= false)
     UIDropDownMenu_SetText(modDropdown, ShiftFocusRemakeDB.modifier)
 
     local curIdx = ShiftFocusRemakeDB.selectedMarker or 1
